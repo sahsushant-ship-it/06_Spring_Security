@@ -1,0 +1,18 @@
+package com.dcl.exception;
+
+import org.springframework.http.HttpStatus;
+
+public class AppException extends RuntimeException {
+	
+	private HttpStatus httpStatus;
+	
+	public AppException(String message,HttpStatus status) {
+		super(message);
+		this.httpStatus=httpStatus;
+	}
+	
+	public HttpStatus getHttpStaus() {
+		return httpStatus;
+	}
+
+}

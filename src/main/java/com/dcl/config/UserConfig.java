@@ -12,7 +12,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-public class SecurityConfig {
+public class UserConfig {
 	
 	
 	@Bean
@@ -28,7 +28,9 @@ public class SecurityConfig {
 	
 	@Bean
 	public SecurityFilterChain security(HttpSecurity security) {
-		security.authorizeHttpRequests(req->req.requestMatchers("/user/register/**","/user/**")
+		security
+			.csrf(csrf->csrf.disable())
+			.authorizeHttpRequests(req->req.requestMatchers("/user/register/**","/user/**")
 												.permitAll()
 												.requestMatchers(
 																"/v3/api-docs/**",
